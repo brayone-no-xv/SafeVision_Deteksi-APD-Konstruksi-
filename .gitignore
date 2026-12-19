@@ -1,0 +1,75 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode, cache, and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing, linting, and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Machine learning model weights & training outputs
+*.pt
+*.pth
+*.keras
+*.h5
+*.onnx
+runs/
+
+# Archives & downloaded bundles
+*.zip
+*.tar.gz
+*.rar
+*.7z
+drive-download-*/
+
+# Environment variables & Streamlit secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# IDE, editors, and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
