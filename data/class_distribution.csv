@@ -1,0 +1,31 @@
+split,class_id,class_name,instances
+train,0,Hardhat,3145
+train,1,Mask,1651
+train,2,NO-Hardhat,2317
+train,3,NO-Mask,3097
+train,4,NO-Safety Vest,3962
+train,5,Person,9532
+train,6,Safety Cone,3366
+train,7,Safety Vest,3033
+train,8,machinery,5247
+train,9,vehicle,1545
+valid,0,Hardhat,79
+valid,1,Mask,21
+valid,2,NO-Hardhat,69
+valid,3,NO-Mask,74
+valid,4,NO-Safety Vest,106
+valid,5,Person,166
+valid,6,Safety Cone,44
+valid,7,Safety Vest,41
+valid,8,machinery,55
+valid,9,vehicle,42
+test,0,Hardhat,110
+test,1,Mask,28
+test,2,NO-Hardhat,41
+test,3,NO-Mask,79
+test,4,NO-Safety Vest,90
+test,5,Person,174
+test,6,Safety Cone,92
+test,7,Safety Vest,61
+test,8,machinery,44
+test,9,vehicle,41

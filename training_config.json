@@ -1,0 +1,20 @@
+{
+  "data": "/kaggle/working/ppe_yolo_experiment/data_ppe_clean.yaml",
+  "epochs": 60,
+  "imgsz": 640,
+  "batch": 16,
+  "patience": 10,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "weight_decay": 0.0005,
+  "seed": 42,
+  "deterministic": true,
+  "device": 0,
+  "workers": 2,
+  "amp": true,
+  "cache": false,
+  "plots": true,
+  "verbose": true,
+  "project": "/kaggle/working/ppe_yolo_experiment/runs",
+  "exist_ok": true
+}

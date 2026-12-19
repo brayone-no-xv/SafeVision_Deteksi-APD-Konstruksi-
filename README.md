@@ -1,0 +1,61 @@
+# SafeVision — Deteksi APD Konstruksi (YOLOv8n vs YOLOv8s & Streamlit)
+
+Aplikasi Streamlit ini mengimplementasikan seluruh materi dan kisi-kisi **Modul Praktikum Deteksi APD Konstruksi: YOLOv8n vs YOLOv8s dan Deployment SafeVision dengan Streamlit** (4 Pertemuan).
+
+## Ringkasan Cakupan Modul
+
+- **Pertemuan 1 (Audit Data & Leakage)**: Audit kualitas gambar & anotasi YOLO (Cell 8), distribusi bounding box per kelas & proporsi split (Cell 10), audit *exact duplicate* (MD5) dan *near-duplicate* (dHash + thumbnail 32×32 MAD) (Cell 12), serta visualisasi *ground truth* format YOLO (Cell 14).
+- **Pertemuan 2 (Training Terkontrol)**: Konfigurasi eksperimen *apple-to-apple* (`training_config.json`, `seed=42`, `epochs=60`, `imgsz=640`, `batch=16`, `AdamW`, `patience=10`) antara *baseline* `YOLOv8n` dan *challenger* `YOLOv8s`.
+- **Pertemuan 3 (Seleksi & Evaluasi Model)**: Penguncian model terbaik dari Validation set (`YOLOv8s`, Validation mAP50–95 = `0.5501`, Risk Recall NO-* = `0.6380`), evaluasi akhir Test set (`Test mAP50–95 = 0.4885`, Risk Recall NO-* = `0.6909`), metrik per kelas, *sensitivity check*, dan penetapan *recommended confidence* dari validation F1 curve (`0.4595` → dibulatkan `0.45`).
+- **Pertemuan 4 (Deployment SafeVision)**: Antarmuka deteksi APD interaktif dengan unggah multi-foto/kamera, pengaturan `Batas keyakinan minimum` & `IoU untuk NMS`, filter 10 kelas, indikator risiko `NO-*`, serta unduh gambar beranotasi (PNG) dan hasil tabel (CSV).
+
+## Struktur Proyek
+
+```text
+.
+├── app.py                   # Kode utama aplikasi Streamlit (SafeVision)
+├── requirements.txt         # Dependensi proyek sesuai modul
+├── model_info.json          # Metadata eksperimen YOLOv8s (hasil notebook Kaggle)
+├── training_config.json     # Konfigurasi training terkontrol (Cell 16)
+├── best_model.pt            # [Letakkan di sini] Checkpoint YOLOv8s hasil training Kaggle
+├── core/
+│   ├── constants.py         # Definisi 10 kelas, metadata tampilan, dan batas validasi
+│   ├── security.py          # Validasi file gambar/label, sanitasi nama file & CSV
+│   ├── audit.py             # Algoritma audit YOLO, ground truth, MD5/dHash/MAD leakage
+│   ├── evaluation.py        # Perhitungan proporsi split, seleksi model, threshold F1
+│   └── detector.py          # Pemuatan aman model YOLOv8, cek class map, inferensi
+├── data/                    # Tabel CSV hasil audit dan evaluasi eksperimen modul
+└── tests/
+    └── test_core.py         # Pengujian unit algoritma & validasi keamanan
+```
+
+## Catatan Penting Mengenai `best_model.pt`
+
+File bobot hasil training **`best_model.pt`** (~22 MB, dilatih 60 epoch pada GPU Tesla T4 Kaggle menggunakan *Construction Site Safety Image Dataset Roboflow*) tidak disertakan di dalam dokumen PDF modul.
+- Letakkan file `best_model.pt` hasil ekspor `ppe_streamlit_project.zip` (Pertemuan 4) pada folder yang sama dengan `app.py` untuk mengaktifkan inferensi deteksi langsung di tab **Deteksi**.
+- Tanpa `best_model.pt`, seluruh fitur dokumentasi, tabel kelas, audit anotasi/leakage interaktif, dan evaluasi YOLOv8n vs YOLOv8s tetap berjalan penuh tanpa error.
+
+## Instalasi & Cara Menjalankan Lokal
+
+### Menggunakan Virtual Environment (`.venv`)
+
+```powershell
+# 1. Buat virtual environment (disarankan Python 3.11–3.13 sesuai modul)
+python -m venv .venv
+
+# 2. Pasang dependensi
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 3. Jalankan pengujian unit
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# 4. Jalankan aplikasi Streamlit
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Aplikasi akan tersedia pada **`http://localhost:8501`**.
+
+## Catatan Deployment ke Streamlit Community Cloud
+
+Sesuai Pertemuan 4 modul, apabila mendeploy ke Streamlit Community Cloud (Linux headless), ganti baris pertama `requirements.txt` dari `ultralytics==8.4.210` menjadi `ultralytics-opencv-headless==8.4.210` agar tidak mengalami `ImportError: libGL.so.1`, lalu pilih **Python 3.12** pada *Advanced settings*.

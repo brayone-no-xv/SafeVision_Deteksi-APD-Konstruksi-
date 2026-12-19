@@ -1,0 +1,4 @@
+split,images,label_files,valid_boxes,background_candidates,missing_labels,empty_labels,corrupt_images,orphan_labels,bad_rows,duplicate_boxes
+train,2605,2605,36895,6,0,6,0,0,0,2
+valid,114,114,697,10,0,10,0,0,0,0
+test,82,82,760,8,0,8,0,0,0,0
