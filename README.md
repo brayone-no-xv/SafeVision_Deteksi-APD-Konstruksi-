@@ -12,7 +12,7 @@ Aplikasi Streamlit ini mengimplementasikan seluruh materi dan kisi-kisi **Modul 
 ## Struktur Proyek
 
 ```text
-.
+SafeVision_Deteksi APD Konstruksi
 ├── app.py                   # Kode utama aplikasi Streamlit (SafeVision)
 ├── requirements.txt         # Dependensi proyek sesuai modul
 ├── model_info.json          # Metadata eksperimen YOLOv8s (hasil notebook Kaggle)
