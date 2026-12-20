@@ -17,7 +17,8 @@ SafeVision_Deteksi APD Konstruksi
 │   └── workflows/
 │       └── streamlit-setup-check.yml   # CI otomatis setup library, verifikasi, & workflow Kaggle/YOLOv8s
 ├── app.py                              # Kode utama aplikasi Streamlit (SafeVision APD)
-├── requirements.txt                    # Dependensi proyek (Ultralytics, Streamlit, KaggleHub, dll.)
+├── requirements.txt                    # Dependensi Python (headless untuk Streamlit Cloud & CI)
+├── packages.txt                        # Dependensi sistem Linux (libgl1, libglib2.0-0) untuk Streamlit Cloud
 ├── model_info.json                     # Metadata eksperimen YOLOv8s (hasil notebook Kaggle)
 ├── training_config.json                # Konfigurasi training terkontrol (Cell 16)
 ├── best_model.pt                       # [Letakkan di sini] Checkpoint YOLOv8s hasil training Kaggle
@@ -90,6 +91,11 @@ python scripts/train_crop_pests_yolov8s.py --epochs 60 --imgsz 640 --batch 16
 
 Hasil konfigurasi `data_crop_pests.yaml`, ringkasan audit `dataset_summary.json`, dan bobot model (`weights/best.pt`) tersimpan pada folder `runs/crop_pests_yolov8s/` (diabaikan oleh Git sesuai `.gitignore`).
 
-## Catatan Deployment ke Streamlit Community Cloud
+## Catatan Deployment ke Streamlit Community Cloud (`share.streamlit.io`)
 
-Sesuai Pertemuan 4 modul, apabila mendeploy ke Streamlit Community Cloud (Linux headless), ganti baris pertama `requirements.txt` dari `ultralytics==8.4.210` menjadi `ultralytics-opencv-headless==8.4.210` agar tidak mengalami `ImportError: libGL.so.1`, lalu pilih **Python 3.12** pada *Advanced settings*.
+> **Penting:** GitHub Actions hanya berjalan di server CI sementara dan **tidak** menginstal library ke container `share.streamlit.io`. Streamlit Community Cloud memasang seluruh dependensi secara mandiri dari file `requirements.txt` dan `packages.txt` pada root repositori GitHub Anda.
+
+Repositori ini sudah dikonfigurasi agar langsung siap di-deploy ke `share.streamlit.io`:
+- `requirements.txt` menggunakan **`ultralytics-opencv-headless==8.4.210`** (bebas error GUI/X11 dan kompatibel dengan `uv` maupun `pip` di Streamlit Cloud).
+- `packages.txt` mencantumkan **`libgl1`** dan **`libglib2.0-0`** untuk dependensi sistem Linux headless.
+- Saat deploy di `share.streamlit.io`, buka **Advanced settings** lalu pilih **Python 3.12**, dan pastikan file `requirements.txt` + `packages.txt` sudah ter-push ke branch `main`. Jika aplikasi sudah terlanjur di-deploy sebelumnya, klik **Manage app → ⋮ → Reboot app** (atau *Delete & redeploy* jika versi Python perlu diganti ke 3.12).

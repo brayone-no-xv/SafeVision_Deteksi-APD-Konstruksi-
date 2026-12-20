@@ -100,7 +100,7 @@ def load_yolo_model_safe(
     try:
         import ultralytics
         from ultralytics import YOLO
-    except Exception:
+    except ModuleNotFoundError as exc:
         return ModelLoadStatus(
             available=False,
             model=None,
@@ -110,8 +110,23 @@ def load_yolo_model_safe(
             ultralytics_version="tidak terpasang",
             version_warning=None,
             error_message=(
-                "Library Ultralytics belum terpasang pada environment aktif. "
-                "Jalankan `python -m pip install -r requirements.txt`."
+                f"Modul Python `{exc.name or 'ultralytics'}` belum terpasang pada environment aktif. "
+                "Pastikan `requirements.txt` telah terpasang dan lakukan Reboot app pada Streamlit Cloud."
+            ),
+        )
+    except Exception as exc:
+        return ModelLoadStatus(
+            available=False,
+            model=None,
+            class_id_to_name=default_id_to_name,
+            class_names=list(EXPECTED_CLASS_NAMES),
+            name_to_class_id=default_name_to_id,
+            ultralytics_version="gagal dimuat",
+            version_warning=None,
+            error_message=(
+                f"Gagal mengimpor Ultralytics ({type(exc).__name__}: {exc}). "
+                "Pada Linux headless / Streamlit Cloud, pastikan `ultralytics-opencv-headless` "
+                "tercantum di `requirements.txt` dan `libgl1` + `libglib2.0-0` ada di `packages.txt`."
             ),
         )
 

@@ -50,10 +50,19 @@ jobs:
           cache: "pip"
           cache-dependency-path: "requirements.txt"
 
-      - name: Install Linux system dependencies (OpenCV & Ultralytics)
+      - name: Verify Streamlit Cloud deployment config files
+        run: |
+          test -f requirements.txt
+          test -f packages.txt
+          echo "=== requirements.txt ==="
+          cat requirements.txt
+          echo "=== packages.txt ==="
+          cat packages.txt
+
+      - name: Install Linux system dependencies (from packages.txt)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0
+          tr -d '\r' < packages.txt | xargs sudo apt-get install -y --no-install-recommends
 
       - name: Upgrade pip & install all Python libraries (CPU-optimized)
         run: |
