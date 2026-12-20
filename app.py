@@ -21,6 +21,8 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import kagglehub
+
 
 from core.audit import (
     audit_yolo_annotation,
@@ -58,6 +60,10 @@ from core.security import (
     validate_and_open_image,
     validate_label_text_bytes,
 )
+
+# Download latest version
+path = kagglehub.dataset_download("rupankarmajumdar/crop-pests-dataset")
+print("Path to dataset files:", path)
 
 # ---------------------------------------------------------------------------
 # Konfigurasi halaman & gaya antarmuka (sesuai SafeVision app.py Cell 36)

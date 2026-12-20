@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import io
 import unittest
-from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -227,9 +226,10 @@ class TestDetectorAndSecurity(unittest.TestCase):
         self.assertTrue(len(image_to_png_bytes(annotated)) > 0)
 
     def test_security_validations(self) -> None:
-        # Path traversal containment
+        # Path traversal containment (lintas OS: Windows & Linux)
         self.assertTrue(is_safe_local_path(BASE_DIR / "model_info.json"))
-        self.assertFalse(is_safe_local_path(Path("C:/Windows/System32/drivers/etc/hosts")))
+        self.assertFalse(is_safe_local_path(BASE_DIR.parent / "outside_project_file.txt"))
+        self.assertFalse(is_safe_local_path(BASE_DIR / ".." / "outside_project_file.txt"))
 
         # Filename sanitization
         self.assertEqual(sanitize_filename("../../evil<script>.jpg"), "evil_script_.jpg")

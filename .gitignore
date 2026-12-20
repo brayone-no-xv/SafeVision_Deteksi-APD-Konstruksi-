@@ -45,7 +45,16 @@ htmlcov/
 *.keras
 *.h5
 *.onnx
+*.cache
 runs/
+
+# Kaggle credentials, cache & downloaded datasets
+kaggle.json
+.kaggle/
+.kagglehub/
+datasets/
+crop-pests-dataset/
+data_crop_pests.yaml
 
 # Archives & downloaded bundles
 *.zip
